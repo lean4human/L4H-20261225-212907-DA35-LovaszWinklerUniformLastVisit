@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n\\ge 2",
+      "id": "vertices",
+      "lean_fragment": "2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite connected simple graph",
+      "id": "graph",
+      "lean_fragment": "G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "simple random walk",
+      "id": "walk",
+      "lean_fragment": "∏ i : Fin k, ((G.neighborSet (p.val i.castSucc)).ncard : ENNReal)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "walks to $y$ last",
+      "id": "last",
+      "lean_fragment": "∀ i : Fin k, p i.castSucc ≠ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "walks to $y$ last",
+      "id": "cover",
+      "lean_fragment": "∀ z : Fin n, z ≠ y → ∃ i : Fin k, p i.castSucc = z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_{xy}=\\frac{1}{n-1}",
+      "id": "uniform",
+      "lean_fragment": "if x = y then 0 else 1 / ((n - 1 : ℕ) : ENNReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the only graphs with this uniform matrix",
+      "id": "only",
+      "lean_fragment": "weissCycle G ∨ weissComplete G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b841fd81eff60e7d92f048dc105fca4dbfa36506",
+  "reading": {
+    "en": {
+      "contribution": "This characterizes the graphs whose finishing probabilities give no preference among the possible final vertices.",
+      "credit": "Ronald L. Graham asked whether other graphs have this uniformity. László Lovász and Peter Winkler established the characterization cited by Philip Weiss. CharlesArnal supplied a Lean argument for the cycle case in the Atlas project.",
+      "motivation": "A walk on a cycle can move in only two directions. Its last new vertex nevertheless has the same distribution as for a walk with every other vertex available at each step.",
+      "statement": "Let $G$ be a finite connected simple undirected graph on $n\\ge 2$ vertices. Start a walk at $x$. At each step choose a neighbor of the current vertex uniformly at random. Stop as soon as every vertex has been visited. Write $p^G_{xy}$ for the probability that $y$ is the last vertex visited for the first time, and let $P_G=(p^G_{xy})$.\n\nFor every starting vertex $x$, the last new vertex is uniform over the other vertices, so $p^G_{xx}=0$ and $p^G_{xy}=1/(n-1)$ for every $y\\ne x$, if and only if $G$ is a cycle $C_n$ or a complete graph $K_n$.",
+      "title": "Which graphs have uniform last visits"
+    },
+    "zh": {
+      "contribution": "这一结论列出了所有满足以下条件的图。无论从哪里出发，其余顶点成为最后一个新顶点的概率都相等。",
+      "credit": "Ronald L. Graham 问还有哪些图具有这种均匀性。László Lovász 和 Peter Winkler 给出了 Philip Weiss 引用的刻画。CharlesArnal 在 Atlas 项目中提交了圈图情形的 Lean 论证。",
+      "motivation": "圈图上每一步只有两个方向可选，完全图上却能走到其余任一顶点。这两种游走最后遇到的新顶点仍服从相同的分布。",
+      "statement": "设 $G$ 是有 $n\\ge 2$ 个顶点的有限连通无向简单图。从顶点 $x$ 出发，每步在当前顶点的邻点中等概率选取下一个顶点，直到所有顶点都已访问。用 $p^G_{xy}$ 表示最后才被访问到的新顶点是 $y$ 的概率，令 $P_G=(p^G_{xy})$。\n\n从任意顶点 $x$ 出发，其余各顶点成为最后一个新顶点的概率都相等，即 $p^G_{xx}=0$ 且对所有 $y\\ne x$ 有 $p^G_{xy}=1/(n-1)$，当且仅当 $G$ 是圈图 $C_n$ 或完全图 $K_n$。",
+      "title": "哪些图的随机游走终点服从均匀分布"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-212907-DA35-LovaszWinklerUniformLastVisit",
+  "review_scope": {
+    "boundary_cases": "Order two contributes the complete graph. Order three is both a cycle and complete. The diagonal probability is zero since the starting vertex is visited at time zero.",
+    "correspondence": {
+      "conclusion": "Uniform probabilities at every starting vertex characterize cycles and complete graphs in both directions.",
+      "correspondence": "The weight of a tour is the product of reciprocal neighbor counts at each departure. Summing over the subtype of valid tours and over all lengths counts each possible stopped walk once. Nonnegative extended real sums avoid a default value for divergent real series. The diagonal event is empty for at least two vertices.",
+      "definitions": "All vertices have labels from a finite type of size n. Graphs are simple, undirected and connected. A tour is a path starting at x and ending upon its first visit to y, with every other vertex already seen. A connected graph of degree two everywhere with at least three vertices is a cycle.",
+      "hypotheses": "One connected simple graph on at least two vertices, with uniform neighbor choice.",
+      "reviewer": "site-review-BbPu5QO1NAO_a3SOPuVf8MkfBq08jSSFN2n-KzYP-9o",
+      "scope": "Order two contributes the complete graph. Order three is both a cycle and complete. The diagonal probability is zero since the starting vertex is visited at time zero.",
+      "source_statement": "Let $G$ be a finite connected simple undirected graph on $n\\ge 2$ vertices. Start a walk at $x$. At each step choose a neighbor of the current vertex uniformly at random. Stop as soon as every vertex has been visited. Write $p^G_{xy}$ for the probability that $y$ is the last vertex visited for the first time, and let $P_G=(p^G_{xy})$.\n\nFor every starting vertex $x$, the last new vertex is uniform over the other vertices, so $p^G_{xx}=0$ and $p^G_{xy}=1/(n-1)$ for every $y\\ne x$, if and only if $G$ is a cycle $C_n$ or a complete graph $K_n$."
+    },
+    "dependencies": "Simple graph connectivity, cardinality of neighbor sets, finite products, nonnegative extended real sums and vertex bijections.",
+    "domains": "All vertices have labels from a finite type of size n. Graphs are simple, undirected and connected. A tour is a path starting at x and ending upon its first visit to y, with every other vertex already seen. A connected graph of degree two everywhere with at least three vertices is a cycle.",
+    "nonvacuity": "The two-vertex complete graph has one possible first step. From order four onward the cycle and the complete graph are distinct and supply the known comparison.",
+    "preparer": "site-publication-b841fd81eff60e7d92f048dc105fca4dbfa36506",
+    "reviewer": "site-review-BbPu5QO1NAO_a3SOPuVf8MkfBq08jSSFN2n-KzYP-9o",
+    "source_sha256": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f",
+    "target_digest": "ce0f03b42e241e46d043b4e760eefa249c8e47652dfed8646732b8879e331cb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Lovász",
+      "Peter Winkler"
+    ],
+    "locator": "Philip Weiss, MathOverflow 519774, first revision, December 17, 2026, paragraphs one through four, uniform matrix on cycles and complete graphs and the converse credited to Lovász and Winkler.",
+    "path": "README.md",
+    "prior_credit": "Ronald L. Graham asked whether other graphs have this uniformity. László Lovász and Peter Winkler established the characterization cited by Philip Weiss. CharlesArnal supplied a Lean argument for the cycle case in the Atlas project.",
+    "revision": "b841fd81eff60e7d92f048dc105fca4dbfa36506",
+    "sha256": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f"
+  },
+  "source_digest": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f",
+  "sources": {
+    "README.md": {
+      "sha256": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Topology.Instances.ENNReal.Lemmas\nimport Mathlib.Topology.Algebra.InfiniteSum.Basic\nimport Mathlib.Data.Set.Card\n\ndef weissTour {n k : ℕ} (G : SimpleGraph (Fin n)) (x y : Fin n)\n    (p : Fin (k+1) → Fin n) : Prop :=\n  p 0 = x ∧ p (Fin.last k) = y ∧\n  (∀ i : Fin k, G.Adj (p i.castSucc) (p i.succ)) ∧\n  (∀ i : Fin k, p i.castSucc ≠ y) ∧\n  (∀ z : Fin n, z ≠ y → ∃ i : Fin k, p i.castSucc = z)\n\nnoncomputable def weissLast {n : ℕ} (G : SimpleGraph (Fin n)) (x y : Fin n) : ENNReal :=\n  ∑' k : ℕ, ∑' p : {p : Fin (k+1) → Fin n // weissTour G x y p},\n    ∏ i : Fin k, ((G.neighborSet (p.val i.castSucc)).ncard : ENNReal)⁻¹\n\ndef weissComplete {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u v : Fin n, u ≠ v → G.Adj u v\n\ndef weissCycle {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  3 ≤ n ∧ G.Connected ∧ ∀ v : Fin n, (G.neighborSet v).ncard = 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n    ((∀ x y : Fin n, weissLast G x y = if x = y then 0 else 1 / ((n - 1 : ℕ) : ENNReal)) ↔\n      (weissCycle G ∨ weissComplete G))\n",
+    "state": "preparing",
+    "target_digest": "ce0f03b42e241e46d043b4e760eefa249c8e47652dfed8646732b8879e331cb4"
+  },
+  "target_id": "proposition"
+}
