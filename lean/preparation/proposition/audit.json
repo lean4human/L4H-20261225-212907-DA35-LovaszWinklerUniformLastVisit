@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The connected graph on two vertices is included, and the empty and one-vertex graphs are excluded.",
+      "clause": "vertices",
+      "conclusion": "The domain includes precisely the finite orders asked for in each statement.",
+      "definitions": "The labeled set Fin n represents every vertex set with cardinality n.",
+      "dependencies": "Fin n supplies the labels and its finite enumeration without restricting graph isomorphism classes.",
+      "hypotheses": "The natural size bound of two is explicit in each target.",
+      "nonvacuity": "The graph consisting of a single edge has two vertices and is an allowed input.",
+      "quantifiers": "Every graph is considered on a finite vertex set with at least two vertices.",
+      "scope_and_credit": "The order restriction is taken from the opening line of Weiss's fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disconnected graph has no cover walk from an arbitrary single start and is excluded.",
+      "clause": "graph",
+      "conclusion": "The graph input is exactly a connected, undirected graph without loops or multiple edges.",
+      "definitions": "SimpleGraph adjacency is symmetric and irreflexive, and Connected requires a joining walk.",
+      "dependencies": "The required adjacency and connectedness notions come from Mathlib's SimpleGraph.",
+      "hypotheses": "Connectedness is a premise in the uniform target and an explicit component of each collision.",
+      "nonvacuity": "A cycle of order four and a complete graph of order four both satisfy the common graph premises.",
+      "quantifiers": "The graph inputs are universally or existentially quantified over simple graphs at each order.",
+      "scope_and_credit": "This matches the source's finite connected simple graphs in the opening paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no step weight for arrival at the endpoint. An empty product gives one if such a path were admissible.",
+      "clause": "walk",
+      "conclusion": "The product gives the probability of the finite cylinder under independent uniform transitions at each step.",
+      "definitions": "Each factor is the inverse neighbor count at the vertex occupied just before the corresponding step.",
+      "dependencies": "Finite products and the nonnegative extended real infinite sum assemble the cylinder weights.",
+      "hypotheses": "An admissible path begins at the specified vertex and each consecutive pair is adjacent.",
+      "nonvacuity": "From a vertex of a connected two-vertex graph the sole one-step path to the other vertex has weight one.",
+      "quantifiers": "For each start and target, the sum ranges over every nonnegative length and every admissible finite path of that length.",
+      "scope_and_credit": "This is the uniform-neighbor walk in the post and the definition of cover tour credited to Lovász and Winkler.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive length, x equal to y contradicts the exclusion at time zero. At length zero cover is impossible at the stated orders.",
+      "clause": "last",
+      "conclusion": "The last vertex is first visited at the endpoint and time zero is counted among visits.",
+      "definitions": "Fin.last k is the endpoint position, and Fin.castSucc ranges over the k earlier positions.",
+      "dependencies": "The finite indexing and subtype of valid tours refer to actual paths with specified start and end.",
+      "hypotheses": "The endpoint is y, prior positions exclude y, and the path starts at x.",
+      "nonvacuity": "On the two-vertex graph the sole valid first step indeed discovers the other vertex last.",
+      "quantifiers": "For each candidate last vertex, no earlier path position is allowed to contain it.",
+      "scope_and_credit": "This is exactly the last new vertex in Weiss's definition and in the cited cover-tour literature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A walk that revisits an earlier vertex before covering the graph is allowed. At least two vertices exclude zero-length cover.",
+      "clause": "cover",
+      "conclusion": "The sum uses disjoint events indexed by the unique stopped prefix, without counting later continuations.",
+      "definitions": "The finite path has covered the graph at its last step because it contains y and all other vertices.",
+      "dependencies": "Countably many finite stopped paths are permitted. ENNReal supports countable addition of nonnegative cylinder weights.",
+      "hypotheses": "The earlier positions must both cover the other vertices and exclude the endpoint label y.",
+      "nonvacuity": "The walk along two edges of a three-vertex path from one end covers the graph at the other end.",
+      "quantifiers": "Every vertex distinct from y must occur at some earlier path position.",
+      "scope_and_credit": "This captures stopping upon first full coverage, as in the original post and cited definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two vertices the one off-diagonal entry is one. For three vertices the two off-diagonal entries are each one half.",
+      "clause": "uniform",
+      "conclusion": "All off-diagonal destinations are equiprobable from each start with the correct normalized mass.",
+      "definitions": "The conditional sets a diagonal entry to zero and an off-diagonal entry to one divided by n minus one.",
+      "dependencies": "Arithmetic takes place in ENNReal with the explicit natural subtraction cast, which agrees with positive real division.",
+      "hypotheses": "The graphs are connected and n is at least two, so the off-diagonal denominator is positive.",
+      "nonvacuity": "The exact four-cycle and complete four-vertex graph each exhibit the three entries of one third in any fixed row.",
+      "quantifiers": "For every ordered pair x and y of vertices the matrix entry is constrained.",
+      "scope_and_credit": "The values are the ones displayed in the original post and stated in the cited characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three-cycle and complete graph coincide at order three. Order two has the complete graph only.",
+      "clause": "only",
+      "conclusion": "The exact uniform matrix holds if and only if the graph is a cycle or a complete graph.",
+      "definitions": "The cycle predicate is connected, at least three vertices and degree two everywhere. The complete predicate requires all distinct pairs adjacent.",
+      "dependencies": "The 1993 Lovász and Winkler characterization is the prior written result. Atlas's cycle theorem checks just one direction for cycles.",
+      "hypotheses": "Uniformity over all starts is required, and the comparison is for undirected simple graphs.",
+      "nonvacuity": "At order four the cycle and complete graph are genuinely nonisomorphic and satisfy the respective alternatives.",
+      "quantifiers": "Every eligible graph is classified by a two-way implication, with no existence-only escape.",
+      "scope_and_credit": "The post correctly credits Lovász and Winkler for the classification and Graham for the motivating question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caf8de196235a8af90351632993cc4e3e0faa936657f0a560824b741deb4ca5b",
+  "repository": "lean4human/L4H-20261225-212907-DA35-LovaszWinklerUniformLastVisit",
+  "reviewer_operation": "site-review-BbPu5QO1NAO_a3SOPuVf8MkfBq08jSSFN2n-KzYP-9o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original post quotes Lovász and Winkler's classification. Their publisher abstract matches this exact two-way statement, and Buchanan, Horn and Rombach identify and extend the same undirected result. The published 1993 PDF was unavailable on the checked route. The Atlas declaration confirms the cycle direction for the fair cycle, and the complete graph direction follows by permutation symmetry. The stopped paths have the intended probabilities. Order two and order three are correctly handled. The available formal cycle result is only one direction on one family. A formal classification gives the complete two-way result in the cover-tour formulation.",
+  "source_digest": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f",
+  "target_id": "proposition"
+}

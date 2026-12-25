@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ce0f03b42e241e46d043b4e760eefa249c8e47652dfed8646732b8879e331cb4",
-      "source": {
-        "revision": "b841fd81eff60e7d92f048dc105fca4dbfa36506",
-        "path": "README.md",
-        "sha256": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f",
-        "authors": [
-          "László Lovász",
-          "Peter Winkler"
-        ],
-        "locator": "Philip Weiss, MathOverflow 519774, first revision, December 17, 2026, paragraphs one through four, uniform matrix on cycles and complete graphs and the converse credited to Lovász and Winkler.",
-        "prior_credit": "Ronald L. Graham asked whether other graphs have this uniformity. László Lovász and Peter Winkler established the characterization cited by Philip Weiss. CharlesArnal supplied a Lean argument for the cycle case in the Atlas project."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite connected simple undirected graph on $n\\ge 2$ vertices. Start a walk at $x$. At each step choose a neighbor of the current vertex uniformly at random. Stop as soon as every vertex has been visited. Write $p^G_{xy}$ for the probability that $y$ is the last vertex visited for the first time, and let $P_G=(p^G_{xy})$.\n\nFor every starting vertex $x$, the last new vertex is uniform over the other vertices, so $p^G_{xx}=0$ and $p^G_{xy}=1/(n-1)$ for every $y\\ne x$, if and only if $G$ is a cycle $C_n$ or a complete graph $K_n$.",
@@ -36,7 +23,44 @@
           "title": "哪些图的随机游走终点服从均匀分布",
           "value": "这一结论列出了所有满足以下条件的图。无论从哪里出发，其余顶点成为最后一个新顶点的概率都相等。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Order two contributes the complete graph. Order three is both a cycle and complete. The diagonal probability is zero since the starting vertex is visited at time zero.",
+        "correspondence": {
+          "conclusion": "Uniform probabilities at every starting vertex characterize cycles and complete graphs in both directions.",
+          "correspondence": "The weight of a tour is the product of reciprocal neighbor counts at each departure. Summing over the subtype of valid tours and over all lengths counts each possible stopped walk once. Nonnegative extended real sums avoid a default value for divergent real series. The diagonal event is empty for at least two vertices.",
+          "definitions": "All vertices have labels from a finite type of size n. Graphs are simple, undirected and connected. A tour is a path starting at x and ending upon its first visit to y, with every other vertex already seen. A connected graph of degree two everywhere with at least three vertices is a cycle.",
+          "hypotheses": "One connected simple graph on at least two vertices, with uniform neighbor choice.",
+          "reviewer": "site-review-BbPu5QO1NAO_a3SOPuVf8MkfBq08jSSFN2n-KzYP-9o",
+          "scope": "Order two contributes the complete graph. Order three is both a cycle and complete. The diagonal probability is zero since the starting vertex is visited at time zero.",
+          "source_statement": "Let $G$ be a finite connected simple undirected graph on $n\\ge 2$ vertices. Start a walk at $x$. At each step choose a neighbor of the current vertex uniformly at random. Stop as soon as every vertex has been visited. Write $p^G_{xy}$ for the probability that $y$ is the last vertex visited for the first time, and let $P_G=(p^G_{xy})$.\n\nFor every starting vertex $x$, the last new vertex is uniform over the other vertices, so $p^G_{xx}=0$ and $p^G_{xy}=1/(n-1)$ for every $y\\ne x$, if and only if $G$ is a cycle $C_n$ or a complete graph $K_n$."
+        },
+        "dependencies": "Simple graph connectivity, cardinality of neighbor sets, finite products, nonnegative extended real sums and vertex bijections.",
+        "domains": "All vertices have labels from a finite type of size n. Graphs are simple, undirected and connected. A tour is a path starting at x and ending upon its first visit to y, with every other vertex already seen. A connected graph of degree two everywhere with at least three vertices is a cycle.",
+        "evidence": {
+          "audit_sha256": "97f382b79dcc53c8e73cbe72fe26470d90e1e52cfa62e033623d6099359b0aed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "caf8de196235a8af90351632993cc4e3e0faa936657f0a560824b741deb4ca5b"
+        },
+        "nonvacuity": "The two-vertex complete graph has one possible first step. From order four onward the cycle and the complete graph are distinct and supply the known comparison.",
+        "preparer": "site-publication-b841fd81eff60e7d92f048dc105fca4dbfa36506",
+        "reviewer": "site-review-BbPu5QO1NAO_a3SOPuVf8MkfBq08jSSFN2n-KzYP-9o",
+        "source_sha256": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f",
+        "target_digest": "ce0f03b42e241e46d043b4e760eefa249c8e47652dfed8646732b8879e331cb4"
+      },
+      "source": {
+        "authors": [
+          "László Lovász",
+          "Peter Winkler"
+        ],
+        "locator": "Philip Weiss, MathOverflow 519774, first revision, December 17, 2026, paragraphs one through four, uniform matrix on cycles and complete graphs and the converse credited to Lovász and Winkler.",
+        "path": "README.md",
+        "prior_credit": "Ronald L. Graham asked whether other graphs have this uniformity. László Lovász and Peter Winkler established the characterization cited by Philip Weiss. CharlesArnal supplied a Lean argument for the cycle case in the Atlas project.",
+        "revision": "b841fd81eff60e7d92f048dc105fca4dbfa36506",
+        "sha256": "874a93c6079a987d9788b566b3cb8ff945941b82bdd280c086fcd4f433cc9b2f"
+      },
+      "state": "ready",
+      "target_digest": "ce0f03b42e241e46d043b4e760eefa249c8e47652dfed8646732b8879e331cb4"
     }
   }
 }
